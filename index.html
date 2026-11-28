@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicurest — Mood Checkup, Health Insights, Medicine Price Comparison & Condition Diet</title>
+  <meta name="description" content="Medicurest helps you check your mood, run a quick wellness checkup, compare medicine prices side-by-side, and get 5 best foods for Breakfast, Lunch, Dinner, Fruits, Veg & Non-Veg for Thyroid and other conditions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Medicurest Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          Medicurest
+          <span class="sub">Mood · Checkup · Meds · Diet</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#mood">Mood Checkup</a>
+        <a href="#checkup">Health Checkup</a>
+        <a href="#compare">Compare Medicines</a>
+        <a href="#diet">5-Food Diet Plans</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="openHelpModal">Safety & Helplines</button>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🌿 Your Everyday Digital Health Sanctuary</span>
+          <h1>Check your <span class="highlight">Mood</span>, compare <span class="highlight">Medicines</span> &amp; nourish every condition.</h1>
+          <p class="hero-lead">
+            <strong>Medicurest</strong> brings together an interactive mood checkup, personalized health &amp; lab guidance, transparent side-by-side medicine price comparison, and curated 5-food diet plans for Thyroid, Diabetes, PCOS, BP, and Gut health.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#mood" class="btn btn-primary">Start Mood Checkup →</a>
+            <a href="#compare" class="btn btn-secondary">Compare 2 Medicines</a>
+            <a href="#diet" class="btn btn-ghost">Explore Thyroid 5-Food Guide</a>
+          </div>
+          <div class="hero-trust-strip">
+            <span>✓ Zero-login instant tools</span>
+            <span>✓ Active salt &amp; generic comparison</span>
+            <span>✓ Veg &amp; Non-Veg 5-food meal grids</span>
+          </div>
+        </div>
+
+        <aside class="hero-hub" aria-label="Quick Tool Launcher">
+          <div class="hero-hub-header">
+            <h3>What would you like to do today?</h3>
+            <span class="chip">4 Tools Ready</span>
+          </div>
+          <div class="quick-pillar-grid">
+            <a href="#mood" class="pillar-tile">
+              <div class="pillar-icon">🧠</div>
+              <strong>Mood Checkup</strong>
+              <small>Answer 7 quick questions to detect your current mood &amp; calm reset.</small>
+            </a>
+            <a href="#checkup" class="pillar-tile">
+              <div class="pillar-icon">🩺</div>
+              <strong>Health Checkup</strong>
+              <small>Check lifestyle, sleep &amp; symptoms for tailored wellness advice.</small>
+            </a>
+            <a href="#compare" class="pillar-tile">
+              <div class="pillar-icon">💊</div>
+              <strong>Price Comparator</strong>
+              <small>Compare 2 medicines side-by-side on price, salt &amp; savings.</small>
+            </a>
+            <a href="#diet" class="pillar-tile">
+              <div class="pillar-icon">🥗</div>
+              <strong>Condition Diets</strong>
+              <small>5 best Breakfast, Lunch, Dinner, Fruits, Veg &amp; Non-Veg foods.</small>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. Mood Checkup Studio -->
+    <section id="mood" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">🧠 Emotional &amp; Mental Check-In</span>
+            <h2>Interactive Mood Checkup</h2>
+            <p>Answer 7 gentle questions about your energy, mind, sleep, and body signals. Medicurest identifies your current mood state and gives you immediate grounding tools.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="restartMoodBtn">↺ Retake Mood Quiz</button>
+        </div>
+
+        <div class="mood-shell">
+          <!-- Quiz Card -->
+          <div class="card" id="moodQuizCard">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="moodProgressLabel">Question 1 of 7</span>
+                <span id="moodProgressPercent">14%</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="moodProgressFill"></div>
+              </div>
+            </div>
+
+            <div id="moodQuestionStage">
+              <div class="quiz-category" id="moodCategory">Physical Vitality</div>
+              <h3 class="quiz-question" id="moodQuestionText">Loading question...</h3>
+              <p class="quiz-subtitle" id="moodQuestionSub"></p>
+              <div class="options-grid" id="moodOptions"></div>
+              <div class="quiz-nav">
+                <button type="button" class="btn btn-ghost btn-sm" id="moodPrevBtn">← Previous</button>
+                <span style="font-size: 0.84rem; color: var(--ink-subtle);">Select an option to continue</span>
+              </div>
+            </div>
+
+            <div id="moodResultStage" class="hidden"></div>
+          </div>
+
+          <!-- Interactive Guided Breathing Coach -->
+          <aside class="breath-card" aria-label="Guided Breathing Reset">
+            <h3 id="breathTitle">Guided Breathing Reset</h3>
+            <p id="breathSubtitle">Calms racing thoughts &amp; lowers cortisol in 60 seconds.</p>
+            <div class="breath-circle-wrap">
+              <div class="breath-ring" id="breathRing"></div>
+              <div class="breath-center">
+                <span class="breath-phase" id="breathPhase">Ready</span>
+                <span class="breath-timer" id="breathCountdown">4s</span>
+              </div>
+            </div>
+            <div class="breath-controls">
+              <button type="button" class="btn btn-light btn-sm" id="breathStartBtn">▶ Start Breathing</button>
+              <button type="button" class="btn btn-outline-light btn-sm" id="breathResetBtn">Reset</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Health Checkup & Recommendations -->
+    <section id="checkup" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">🩺 Personalized Wellness Snapshot</span>
+            <h2>Quick Health Checkup &amp; Recommendations</h2>
+            <p>Share your daily habits, symptoms, and any existing condition to receive practical nutrition, lab test discussion points, and care next steps.</p>
+          </div>
+        </div>
+
+        <div class="checkup-grid">
+          <form class="card" id="healthCheckupForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="hcAge">Age Group</label>
+                <select id="hcAge">
+                  <option value="18-29">18 – 29 years</option>
+                  <option value="30-44" selected>30 – 44 years</option>
+                  <option value="45-59">45 – 59 years</option>
+                  <option value="60+">60+ years</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hcCondition">Primary Focus / Condition</label>
+                <select id="hcCondition">
+                  <option value="thyroid">Thyroid (Hypo / Hashimoto's)</option>
+                  <option value="diabetes">Diabetes / Blood Sugar</option>
+                  <option value="hypertension">High Blood Pressure</option>
+                  <option value="pcos">PCOS / Hormonal Balance</option>
+                  <option value="stress">Stress, Sleep &amp; Fatigue</option>
+                  <option value="acidity">Acidity &amp; Gut Health</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hcSleep">Average Nightly Sleep</label>
+                <select id="hcSleep">
+                  <option value="good">7 – 8+ hours (Restful)</option>
+                  <option value="moderate" selected>5.5 – 6.5 hours</option>
+                  <option value="poor">Under 5.5 hours / Broken</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hcWater">Daily Water Intake</label>
+                <select id="hcWater">
+                  <option value="good">2.5+ Liters (8+ glasses)</option>
+                  <option value="moderate" selected>1.5 – 2 Liters</option>
+                  <option value="low">Under 1.5 Liters</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hcActivity">Weekly Movement</label>
+                <select id="hcActivity">
+                  <option value="active">4–5+ days/week exercise</option>
+                  <option value="moderate" selected>1–3 days/week light walks</option>
+                  <option value="sedentary">Mostly desk-bound</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hcDiet">Diet Preference</label>
+                <select id="hcDiet">
+                  <option value="all">Both Veg &amp; Non-Veg</option>
+                  <option value="veg">Vegetarian Only</option>
+                  <option value="nonveg">Non-Veg Focus</option>
+                </select>
+              </div>
+            </div>
+
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--ink-muted);">Any current symptoms you are noticing? (Optional)</label>
+            <div class="symptom-pills" id="symptomPills"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Generate My Health Report →</button>
+          </form>
+
+          <div class="card" id="healthResultCard">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Medicine Price Comparator -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">💊 Side-by-Side Transparency</span>
+            <h2>Compare Two Medicines &amp; Prices</h2>
+            <p>Select any two medicines to compare their per-tablet cost, illustrative prices across Indian pharmacies &amp; generic options, active salt composition match, and precautions.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" id="popularPresets" aria-label="Popular Medicine Comparisons"></div>
+
+        <div class="card">
+          <div class="compare-controls">
+            <div class="field">
+              <label for="medSelectA">Medicine A</label>
+              <select id="medSelectA"></select>
+            </div>
+            <button type="button" class="swap-btn" id="swapMedsBtn" title="Swap Medicine A and B" aria-label="Swap Medicine A and B">⇄</button>
+            <div class="field">
+              <label for="medSelectB">Medicine B</label>
+              <select id="medSelectB"></select>
+            </div>
+          </div>
+
+          <div class="verdict-banner" id="compareVerdict"></div>
+
+          <div class="compare-cards" id="compareCards"></div>
+        </div>
+
+        <!-- Browsable Medicine Directory -->
+        <div class="catalog-filter-bar">
+          <div>
+            <h3 style="font-size: 1.15rem;">Browse Medicine Directory</h3>
+            <p style="font-size: 0.86rem; color: var(--ink-subtle);">Search by brand or active salt and assign directly to Slot A or Slot B.</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="search" id="medSearchInput" placeholder="Search medicine or salt (e.g. Thyroid, Dolo, Metformin)..." style="padding: 9px 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); min-width: 260px;" />
+            <select id="medCategoryFilter" style="padding: 9px 14px; border-radius: var(--radius-pill); border: 1.5px solid var(--border);">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="medCatalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Condition Diet & 5-Best-Foods Explorer -->
+    <section id="diet" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">🥗 Targeted Condition Nutrition</span>
+            <h2>5 Best Foods for Every Meal &amp; Condition</h2>
+            <p>Choose a health condition (like <strong>Thyroid</strong>) to explore the <strong>5 best foods</strong> across <strong>Breakfast, Lunch, Dinner, Fruits, Veg, and Non-Veg</strong>—plus medication timing rules.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="printDietBtn">🖨 Print / Save Plan</button>
+        </div>
+
+        <div class="condition-tabs" id="conditionTabs" role="tablist" aria-label="Health Conditions"></div>
+
+        <div class="diet-banner" id="dietConditionBanner"></div>
+
+        <div class="diet-controls-bar">
+          <div class="meal-cat-tabs" id="mealCategoryTabs" role="tablist" aria-label="Food Categories"></div>
+          <div class="diet-pref-group" role="group" aria-label="Diet Filter">
+            <button type="button" class="pref-btn active" data-pref="all">All Foods</button>
+            <button type="button" class="pref-btn" data-pref="veg">🌱 Veg Only</button>
+            <button type="button" class="pref-btn" data-pref="nonveg">🍗 Non-Veg Focus</button>
+          </div>
+        </div>
+
+        <div class="diet-categories-stack" id="dietFoodContainer"></div>
+
+        <details class="limit-accordion" id="foodsToLimitBox" open></details>
+
+        <div class="saved-plan-bar" id="savedPlanBar">
+          <div>
+            <strong>📋 My Saved Daily Picks (<span id="savedFoodCount">0</span>)</strong>
+            <div id="savedFoodPreview" style="font-size: 0.86rem; color: var(--ink-muted); margin-top: 4px;">Click "+ Add to Plan" on any food card to build your custom daily checklist.</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearSavedFoodsBtn">Clear Saved</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 style="font-size: 1.25rem;">Medicurest</h4>
+          <p style="font-size: 0.9rem; line-height: 1.6;">
+            An integrated wellness platform for emotional mood check-ins, holistic health recommendations, medicine price transparency, and condition-specific 5-food nutrition plans.
+          </p>
+        </div>
+        <div>
+          <h4>Platform Tools</h4>
+          <a href="#mood">Mood Checkup Quiz</a>
+          <a href="#checkup">Health Checkup &amp; Labs</a>
+          <a href="#compare">Compare 2 Medicines</a>
+          <a href="#diet">Thyroid &amp; Condition Diets</a>
+        </div>
+        <div>
+          <h4>Important Notice</h4>
+          <p style="font-size: 0.85rem; line-height: 1.6;">
+            Medicurest provides educational wellness guidance and illustrative Indian pharmacy reference pricing. Always consult a qualified doctor or pharmacist before starting, stopping, or substituting prescription medicines.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Medicurest Health Platform</span>
+        <span>India Mental Health Helpline (Tele-MANAS): 14416 · Emergency: 112</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Safety & Helplines Modal -->
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 id="helpModalTitle">Medical Disclaimer &amp; Support Helplines</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeHelpModal" aria-label="Close modal">✕</button>
+      </div>
+      <p style="color: var(--ink-muted); font-size: 0.93rem; margin-bottom: 14px;">
+        Medicurest's mood checkup, health checkup, medicine comparison, and food lists are designed for self-reflection and educational planning—not formal clinical diagnosis or prescription advice.
+      </p>
+      <div style="background: var(--primary-tint); border: 1px solid #a7f3d0; border-radius: var(--radius-md); padding: 14px; font-size: 0.9rem; margin-bottom: 16px;">
+        <strong>Need immediate emotional or medical support (India)?</strong>
+        <ul style="margin: 8px 0 0; padding-left: 18px;">
+          <li><strong>Tele-MANAS (24/7 Mental Health):</strong> 14416 or 1800-891-4416</li>
+          <li><strong>National Emergency Services:</strong> 112</li>
+          <li><strong>Medical Emergency / Ambulance:</strong> 108 / 102</li>
+        </ul>
+      </div>
+      <button type="button" class="btn btn-primary" id="okHelpModal" style="width: 100%;">Got It</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
